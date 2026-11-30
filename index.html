@@ -160,13 +160,15 @@ footer{color:#718096;font-size:11px;line-height:1.7;margin-top:20px;padding:15px
   #overview .overviewSide #signalRules {grid-template-columns:1fr;grid-template-rows:auto}
 }
 
-#overview .signalRuleGroup:has(.signalCondition + .signalCondition) {
-  display:flex;
-  flex-direction:column;
+#overview .overviewSide #signalRules {
+  flex: 0 0 auto;
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  align-content: start;
 }
 #overview .signalRuleGroup .signalCondition + .signalCondition {
-  margin-top:auto;
-  padding-top:14px;
+  margin-top: 4px;
+  padding-top: 8px;
 }
 </style><div class="wrap"><header class="top"><div class="title">FactorEdge</div><div class="badge" id="asof"></div></header><nav class="nav" id="nav"></nav><main>
 <section id="overview" class="tab active"><div class="filters"><label class="field">Strategy<select id="overviewStrategy"><option value="factor">FactorEdge strategy</option><option value="custom">Custom regime builder</option></select></label></div><div class="grid two" style="margin-top:14px"><div class="card"><div class="head"><div><h2>FactorEdge performance</h2></div></div><div id="rangeButtons" class="rangeButtons"></div><canvas id="ovChart" class="chart"></canvas><div class="timelineRange"><div class="timelineMeta"><span>Period</span><b id="yearRangeLabel"></b></div><div class="timelineRail" id="timelineRail"><div class="timelineTrack" id="timelineTrack"></div><div class="timelineSelection" id="timelineSelection" aria-hidden="true" title="Drag to move the selected period"></div><button type="button" class="timelineHandle" id="rangeYearFrom" role="slider" aria-label="Start year" aria-valuemin="2015" aria-valuemax="2026" aria-valuenow="2016"></button><button type="button" class="timelineHandle" id="rangeYearTo" role="slider" aria-label="End year" aria-valuemin="2015" aria-valuemax="2026" aria-valuenow="2026"></button></div><div class="timelineTicks" id="timelineTicks"></div></div><details class="exactDates"><summary>Choose exact dates (advanced)</summary><div class="filters dateRange"><label class="field">From<input type="date" id="rangeFrom"></label><label class="field">Through<input type="date" id="rangeTo"></label><button id="applyDateRange" class="btn">Apply</button><button id="resetDateRange" class="btn">Reset</button><span id="rangeStatus" class="label"></span></div></details><div class="overviewAllocationLegend"><div id="alloc"></div><div class="legend worldLegend"><span><i style="background:#8a8f98"></i>World</span></div></div><div class="grid four kpiInline" id="kpis"></div></div><div class="card overviewSide"><div class="head"><h2>Current signal</h2><span id="current" class="label"></span></div><div class="holdingRow"><span id="targetDot" class="holdingDot"></span><div><div id="targetName" class="holdingName">Momentum</div><div id="signalAsOf" class="sub"></div></div></div><div class="sideDivider"></div><div class="label">Regime rules</div><div id="signalRules" class="signalRules"></div></div></div><div class="grid two overviewDetailGrid" style="margin-top:14px"><div class="card" id="sectorCard"><div class="head"><h2>Sector mix</h2><span class="label" id="sectorAsOf"></span></div><div id="sectorRows"></div><div id="sectorDrilldown" class="sectorDrilldown" hidden></div></div><div class="card"><div class="head"><h2>Allocation history</h2><span class="label">Last 150 changes</span></div><div class="tablebox" id="switchTable"></div></div></div></section>

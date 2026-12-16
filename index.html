@@ -227,15 +227,12 @@ footer{color:#718096;font-size:11px;line-height:1.7;margin-top:20px;padding:15px
 .legend .swatch-world{background:var(--etf-world)}
 #overview .regimeLegend{gap:6px 14px;flex-wrap:wrap;margin:0 0 12px}
 #overview .regimeLegend span{white-space:nowrap}
-#overview .signalRuleGroup{
- --regime-ink:color-mix(in srgb,var(--regime-color,var(--ink)) 68%,#233447);
- background:color-mix(in srgb,var(--regime-color,var(--ink)) 3%,white)
-}
+#overview .signalRuleGroup{--regime-ink:color-mix(in srgb,var(--regime-color,var(--ink)) 68%,#233447)}
 #overview .signalRuleGroup .signalRuleHead b,#overview .signalStatus.inside{color:var(--regime-ink,var(--ink))}
-#overview .signalRuleGroup.selected{
- background:color-mix(in srgb,var(--regime-color) 8%,white);
- border-color:color-mix(in srgb,var(--regime-color) 30%,white);
- box-shadow:inset 3px 0 var(--regime-color)
+#overview .signalRuleGroup,#overview .signalRuleGroup.selected{
+ background:#fff;
+ border-color:var(--line);
+ box-shadow:none
 }
 #overview .sectorTrack,.bar{background:var(--chart-track)}
 #overview .signalMeter{background:#edf4ff}

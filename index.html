@@ -301,21 +301,18 @@ function chart(id,series,dates,options={}){
    for(let i=1;i<benchmark.v.length;i++)g.lineTo(X(i),Y({v:valAt(benchmark,i),indexed:benchmark.indexed}));
    g.stroke();g.restore();
   }
-  const outlines={[colors['Min Vol']]:'#219775',[colors.Value]:'#a78232'};
-  for(const outline of [true,false]){
-   series.filter(s=>s!==benchmark).forEach(s=>{
-    let prev=null;
-    for(let i=0;i<s.v.length;i++){
-     let v=valAt(s,i),pt={i,v,indexed:s.indexed},col=s.by?.[i]?colors[s.by[i]]:s.color;
-     if(prev&&(!outline||outlines[col])){
-      g.beginPath();g.lineWidth=(s.width||(s.by?3.2:2.6))+(outline?1.6:0);
-      g.lineCap='round';g.lineJoin='round';g.strokeStyle=outline?outlines[col]:col;
-      g.moveTo(X(prev.i),Y(prev));g.lineTo(X(i),Y(pt));g.stroke()
-     }
-     prev=pt
+  series.filter(s=>s!==benchmark).forEach(s=>{
+   let prev=null;
+   for(let i=0;i<s.v.length;i++){
+    let v=valAt(s,i),pt={i,v,indexed:s.indexed},col=s.by?.[i]?colors[s.by[i]]:s.color;
+    if(prev){
+     g.beginPath();g.lineWidth=s.by?3.2:(s.width||2.6);
+     g.lineCap='round';g.lineJoin='round';g.strokeStyle=col;
+     g.moveTo(X(prev.i),Y(prev));g.lineTo(X(i),Y(pt));g.stroke()
     }
-   })
-  }
+    prev=pt
+   }
+  });
   if(state.selection){let a=Math.min(state.selection[0],state.selection[1]),b=Math.max(state.selection[0],state.selection[1]);g.fillStyle='rgba(66,133,244,.10)';g.fillRect(X(a),T,X(b)-X(a),h-T-B)}
   if(state.hover!=null){let i=state.hover,x=X(i);g.save();g.setLineDash([3,4]);g.strokeStyle='#7185a2';g.lineWidth=1;g.beginPath();g.moveTo(x,T);g.lineTo(x,h-B);g.stroke();g.restore();g.fillStyle='#fff';g.strokeStyle='#d5e0ee';g.beginPath();g.roundRect(Math.max(L,Math.min(w-R-51,x-25)),h-B+2,50,20,6);g.fill();g.stroke();g.fillStyle='#40546f';g.textAlign='center';g.fillText(dateLabel(i),Math.max(L+25,Math.min(w-R-26,x)),h-B+16);g.textAlign='left'}
  }

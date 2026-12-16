@@ -217,13 +217,27 @@ footer{color:#718096;font-size:11px;line-height:1.7;margin-top:20px;padding:15px
     max-height:none;
   }
 }
-:root{--etf-world:#8a8f98;--etf-min-vol:#168653;--etf-momentum:#1a73e8;--etf-quality:#d8443a;--etf-value:#b78000;--paper:#f5f8ff;--line:#dfe8f4;--accent:#1967d2;--accent-soft:#e8f1ff;--chart-track:#eef3f8}
-.nav .active,.primary{background:var(--accent)!important;border-color:var(--accent)!important}
-.overviewControls .btn.active,.rangeButtons button.active,#sectorCard .allocationTabs button[aria-selected="true"]{
- color:var(--accent);border-color:#cfe0fb;background:var(--accent-soft)
+:root{--etf-world:#8a8f98;--etf-min-vol:#168653;--etf-momentum:#1a73e8;--etf-quality:#d8443a;--etf-value:#b78000;--ink:#17263a;--muted:#58677c;--paper:#f7f9fc;--line:#e4e9f1;--accent:#245fbd;--accent-soft:#e9f1ff;--chart-track:#eef3f8}
+.dashboardToolbar .nav button{background:transparent;border-color:transparent;box-shadow:none;color:var(--muted)}
+.dashboardToolbar .nav button:hover{background:#eef3fa;color:var(--ink)}
+.dashboardToolbar .nav button.active{
+ background:var(--accent-soft)!important;border-color:transparent!important;color:var(--accent)!important;box-shadow:none
 }
-.card,#overview .overviewSide{border-color:var(--line)}
-#kpis .card:nth-child(n){border-color:var(--line);border-top-color:#c8ddfc}
+.dashboardToolbar #overviewStrategy{border-color:var(--line);color:var(--ink)}
+.primary{background:var(--accent)!important;border-color:var(--accent)!important}
+.overviewControls .btn.active,.rangeButtons button.active,#sectorCard .allocationTabs button[aria-selected="true"]{
+ color:var(--accent);border-color:transparent;background:var(--accent-soft);box-shadow:none
+}
+.card,#overview .overviewSide{border-color:var(--line);box-shadow:0 2px 6px #19314d08}
+.card h2,.head h2{color:var(--ink);font-weight:650}
+#kpis.kpiInline{box-shadow:inset 0 1px var(--line)}
+#kpis .card:nth-child(n){background:transparent;border-color:transparent;box-shadow:none}
+#kpis .value{color:var(--ink);font-variant-numeric:tabular-nums}
+#overview .holdingName{color:var(--ink)}
+#overview .holdingDot{box-shadow:none}
+#overview #current{background:var(--accent-soft);color:var(--accent)}
+.timelineSelection:before{background:#c2d5ee}
+.tablebox th{background:#f5f8fc;color:var(--muted)}
 .legend .swatch-world{background:var(--etf-world)}
 #overview .regimeLegend{gap:6px 14px;flex-wrap:wrap;margin:0 0 12px}
 #overview .regimeLegend span{white-space:nowrap}
@@ -231,13 +245,14 @@ footer{color:#718096;font-size:11px;line-height:1.7;margin-top:20px;padding:15px
 #overview .signalRuleGroup .signalRuleHead b,#overview .signalStatus.inside{color:var(--regime-ink,var(--ink))}
 #overview .signalRuleGroup,#overview .signalRuleGroup.selected{
  background:#fff;
- border-color:var(--line);
+ border-color:#edf0f5;
  box-shadow:none
 }
+#overview .signalRuleGroup .signalRuleHead,#overview .signalRuleGroup .signalCondition{border-color:transparent}
 #overview .sectorTrack,.bar{background:var(--chart-track)}
 #overview .signalMeter{background:#edf4ff}
-#overview .signalMeter em{background:#b4cff8;opacity:1}
-#overview .signalMeter i{background:#4776b6;box-shadow:0 0 0 1px #fff}
+#overview .signalMeter em{background:#bdd5f7;opacity:1}
+#overview .signalMeter i{background:#517db8;box-shadow:0 0 0 1px #fff}
 #overview .signalMeter b{background:var(--regime-color,var(--etf-world))}
 #overview .signalMeter b:hover,#overview .signalMeter b:focus-visible{
  box-shadow:0 0 0 4px color-mix(in srgb,var(--regime-color) 22%,transparent),0 1px 4px #25395255
@@ -264,9 +279,9 @@ function chart(id,series,dates,options={}){
  let X=i=>L+i/Math.max(1,dates.length-1)*(w-L-R),Y=v=>T+(high-(typeof v==='object'?(v.indexed?v.v*100:v.v):v))/(high-low)*(h-T-B),idxAt=x=>Math.max(0,Math.min(dates.length-1,Math.round((x-L)/(w-L-R)*(dates.length-1)))),dateLabel=i=>{let d=new Date(dates[i]+'T00:00:00Z');return new Intl.DateTimeFormat('en-US',{month:'short',timeZone:'UTC'}).format(d)+'-'+String(d.getUTCFullYear()).slice(-2)};
  let state=chartStates[id]||(chartStates[id]={hover:null,dragStart:null,dragSeries:0,selection:null});
  function valAt(s,i){let v=s.v[i];if(Number.isFinite(v))return v;for(let k=i-1;k>=0;k--)if(Number.isFinite(s.v[k]))return s.v[k];return s.indexed?1:0}
- function paint(){g.clearRect(0,0,w,h);g.font='11px Inter,Aptos,Segoe UI,sans-serif';g.fillStyle='#75839a';let first=high;
-  for(let val=first;val>=low-1e-9;val+=indexed?-step:-(high-low)/4){let y=Y(val);g.strokeStyle=indexed&&val===100?'#b6c8eb':'#e9eef6';g.lineWidth=indexed&&val===100?1.35:1;g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();g.textAlign='right';g.fillText(indexed?Math.round(val)+'%':val.toFixed(2),L-8,y+4);g.textAlign='left'}
-  let lastYear=dates[0].slice(0,4);dates.forEach((d,i)=>{let year=d.slice(0,4);if(year!==lastYear){lastYear=year;let x=X(i);g.strokeStyle='#f0f3f8';g.beginPath();g.moveTo(x,T);g.lineTo(x,h-B+2);g.stroke();g.fillStyle='#687b95';g.textAlign='center';g.fillText(year,x,h-8)}});g.textAlign='left';
+ function paint(){g.clearRect(0,0,w,h);g.font='11px Inter,Aptos,Segoe UI,sans-serif';g.fillStyle='#61728a';let first=high;
+  for(let val=first;val>=low-1e-9;val+=indexed?-step:-(high-low)/4){let y=Y(val);g.strokeStyle=indexed&&val===100?'#ccd9e9':'#edf1f6';g.lineWidth=indexed&&val===100?1.35:1;g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();g.textAlign='right';g.fillText(indexed?Math.round(val)+'%':val.toFixed(2),L-8,y+4);g.textAlign='left'}
+  let lastYear=dates[0].slice(0,4);dates.forEach((d,i)=>{let year=d.slice(0,4);if(year!==lastYear){lastYear=year;let x=X(i);g.strokeStyle='#f3f6fa';g.beginPath();g.moveTo(x,T);g.lineTo(x,h-B+2);g.stroke();g.fillStyle='#61728a';g.textAlign='center';g.fillText(year,x,h-8)}});g.textAlign='left';
   if(Number.isFinite(options.threshold)){let y=Y(options.threshold);g.save();g.setLineDash([6,4]);g.strokeStyle='#344559';g.lineWidth=1.7;g.beginPath();g.moveTo(L,y);g.lineTo(w-R,y);g.stroke();g.restore();g.fillStyle='#344559';g.textAlign='right';g.fillText((options.op||'>')+' '+options.formatValue(options.threshold),w-R-2,y-5);g.textAlign='left'}
   const benchmark=series.find(s=>s.n==='World'&&!s.by);
   if(benchmark&&benchmark.v.length){
